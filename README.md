@@ -1,34 +1,43 @@
-# 示例游戏
+# 回家 · Go Home
 
-示例相关说明查阅[新手教程](https://developers.weixin.qq.com/minigame/dev/guide/develop/start.html)
+一款温馨治愈的微信互动小游戏。春节临近，你踏上回家的路——抢票、收拾行李、雪夜开车、推开家门，四幕串联成一个关于「回家」的小故事。
 
-## 源码目录介绍
+## 特色
+
+- 原生 Canvas 2D 绘制，全部美术程序化生成，首包极小
+- 柔和暖色调美术，无 Game Over，用「疲惫值」代替失败惩罚
+- 同一份代码可在微信小游戏与浏览器（index.html）中预览
+
+## 流程
+
+标题 → 抢票 → 收拾行李 → 雪夜开车 → 到家 → 纪念卡
+
+## 目录
 
 ```
-├── audio                                      // 音频资源
-├── images                                     // 图片资源
-├── js
-│   ├── base
-│   │   ├── animatoin.js                       // 帧动画的简易实现
-│   │   ├── pool.js                            // 对象池的简易实现
-│   │   └── sprite.js                          // 游戏基本元素精灵类
-│   ├── libs
-│   │   └── tinyemitter.js                     // 事件监听和触发
-│   ├── npc
-│   │   └── enemy.js                           // 敌机类
-│   ├── player
-│   │   ├── bullet.js                          // 子弹类
-│   │   └── index.js                           // 玩家类
-│   ├── runtime
-│   │   ├── background.js                      // 背景类
-│   │   ├── gameinfo.js                        // 用于展示分数和结算界面
-│   │   └── music.js                           // 全局音效管理器
-│   ├── databus.js                             // 管控游戏状态
-│   ├── main.js                                // 游戏入口主函数
-│   └── render.js                              // 基础渲染信息
-├── .eslintrc.js                               // 代码规范
-├── game.js                                    // 游戏逻辑主入口
-├── game.json                                  // 游戏运行时配置
-├── project.config.json                        // 项目配置
-└── project.private.config.json                // 项目个人配置
+├── game.js                  // 小游戏入口
+├── game.json                // 运行时配置（竖屏、网络超时）
+├── project.config.json      // 项目配置（含打包忽略规则）
+├── index.html               // 浏览器预览页（不进首包）
+├── js/
+│   ├── platform.js          // 平台抽象层（微信 / 浏览器）
+│   ├── main.js              // 主循环与场景调度
+│   ├── core/                // 缓动、绘制工具、场景管理
+│   ├── art/                 // 调色板、人物、场景、天气粒子
+│   ├── data/                // 全局状态、行李物品
+│   ├── ui/                  // 按钮、图标
+│   └── scenes/              // 各幕场景
+└── .gitignore
 ```
+
+## 本地预览
+
+用任意静态服务器打开根目录，访问 `index.html` 即可：
+
+```
+npx serve .
+```
+
+## 合规说明
+
+游戏不收集任何用户个人信息（未使用头像、昵称、位置、相册、传感器等涉个人信息接口），可在 MP 后台确认「未处理用户任何信息」。首包仅含代码、无图片音频资源，远低于 4MB 限制。右上角已注册分享，可将游戏转发给好友。
