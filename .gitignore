@@ -1,0 +1,16 @@
+# 微信开发者工具个人配置（含本地编译选项与调试设置）
+project.private.config.json
+
+# 依赖
+node_modules/
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.suo
+
+# 预览截图与日志
+.screenshots/
+*.log

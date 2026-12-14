@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>回家 · 浏览器预览</title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #17130F;
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #stage {
+    position: relative;
+    width: 375px;
+    height: 812px;
+    overflow: hidden;
+    background: #000;
+    border-radius: 10px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    touch-action: none;
+  }
+  #stage canvas { display: block; }
+  @media (max-width: 480px) {
+    #stage {
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+  <div id="stage"></div>
+  <script type="module">
+    import Main from './js/main.js';
+    new Main();
+  </script>
+</body>
+</html>
